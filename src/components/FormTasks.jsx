@@ -1,10 +1,27 @@
-import React from 'react';
+import React from "react";
 
 const FormTasks = () => {
   return (
-    <div>
-      <p>Formulario</p>
-    </div>
+    <section className='container'>
+      <form>
+        <div className="mb-3">
+          <label htmlFor="tarea" className="form-label">
+            Agregar Tarea
+          </label>
+          <input
+            type="text"
+            className="form-control"
+            id="tarea"
+            placeholder="Ej: Nueva tarea"
+          />
+          
+        </div>
+
+        <button type="submit" className="btn-solid theme-primary">
+          Enviar
+        </button>
+      </form>
+    </section>
   );
 };
 
