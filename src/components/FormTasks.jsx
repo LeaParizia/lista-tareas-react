@@ -1,4 +1,5 @@
 import React from "react";
+import ListaTareas from "./ListaTareas";
 
 const FormTasks = () => {
   return (
@@ -21,6 +22,7 @@ const FormTasks = () => {
           Enviar
         </button>
       </form>
+      <ListaTareas></ListaTareas>
     </section>
   );
 };
