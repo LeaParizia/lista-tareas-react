@@ -9,6 +9,24 @@ const FormTasks = () => {
   const handleSubmit = (e)=>{
     e.preventDefault()
 
+    //agregar validaciones
+
+    if(tarea.length > 20){
+      return alert('ingresaste un texto demasiado largo')
+    }
+    if(tarea.trim().length === 0){
+      return alert('debes ingresar algun caracter')
+    }
+
+    const regExp = /^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ ]+$/;
+    if (!regExp.test(tarea.trim())) {
+      return alert(
+        "No puedes agregar caracteres especiales, solo letras y números",
+      );
+    }
+
+    
+
     setTareas([...tareas, tarea])
     //limpiar el formulario
     setTarea('')
