@@ -1,10 +1,21 @@
-import React from "react";
+import { useState } from "react";
 import ListaTareas from "./ListaTareas";
 
+
 const FormTasks = () => {
+  const [tarea, setTarea] = useState('')
+  const [tareas, setTareas] = useState([])
+
+  const handleSubmit = (e)=>{
+    e.preventDefault()
+
+  }
+
+
+
   return (
     <section className='container'>
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="tarea" className="form-label">
             Agregar Tarea
@@ -14,11 +25,12 @@ const FormTasks = () => {
             className="form-control"
             id="tarea"
             placeholder="Ej: Nueva tarea"
+            onChange={(e)=> setTarea(e.target.value)}
           />
           
         </div>
 
-        <button type="submit" className="btn-solid theme-primary">
+        <button type="submit" className="btn btn-primary">
           Enviar
         </button>
       </form>
