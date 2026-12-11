@@ -9,9 +9,11 @@ const FormTasks = () => {
   const handleSubmit = (e)=>{
     e.preventDefault()
 
+    setTareas([...tareas, tarea])
+    //limpiar el formulario
+    setTarea('')
+
   }
-
-
 
   return (
     <section className='container'>
@@ -26,6 +28,7 @@ const FormTasks = () => {
             id="tarea"
             placeholder="Ej: Nueva tarea"
             onChange={(e)=> setTarea(e.target.value)}
+            value={tarea}
           />
           
         </div>
