@@ -40,6 +40,13 @@ const FormTasks = () => {
 
   }
 
+  const borrarTarea = (nombreTarea)=>{
+  const tareasFiltradas = tareas.filter((item)=> item !== nombreTarea)
+  
+  //actualizar state tareas
+  setTareas(tareasFiltradas)
+  }
+
   return (
     <section className='container'>
       <form onSubmit={handleSubmit}>
@@ -62,7 +69,7 @@ const FormTasks = () => {
           Enviar
         </button>
       </form>
-      <ListaTareas tareasProps={tareas} ></ListaTareas>
+      <ListaTareas tareasProps={tareas} borrarTarea={borrarTarea} ></ListaTareas>
     </section>
   );
 };
