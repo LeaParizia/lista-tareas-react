@@ -1,9 +1,13 @@
 import ItemTarea from "./ItemTarea";
 
-const ListaTareas = () => {
+const ListaTareas = (props) => {
+  
   return (
     <ul className="list-group my-4">
-      <ItemTarea></ItemTarea>
+      {
+        props.tareasProps.map((elementoTarea, indice)=> <ItemTarea key={indice} tareaMostrar={elementoTarea}></ItemTarea> )
+      }
+      
     </ul>
   );
 };

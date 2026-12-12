@@ -25,7 +25,6 @@ const FormTasks = () => {
       );
     }
 
-    
 
     setTareas([...tareas, tarea])
     //limpiar el formulario
@@ -55,7 +54,7 @@ const FormTasks = () => {
           Enviar
         </button>
       </form>
-      <ListaTareas></ListaTareas>
+      <ListaTareas tareasProps={tareas} ></ListaTareas>
     </section>
   );
 };
