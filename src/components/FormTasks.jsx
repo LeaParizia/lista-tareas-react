@@ -25,6 +25,14 @@ const FormTasks = () => {
       );
     }
 
+    //buscar tarea
+    const tareaBuscada = tareas.find((item)=>item.toLocaleLowerCase().trim() === tarea.toLocaleLowerCase().trim())
+
+    //si existe una tarea buscada
+
+    if(tareaBuscada){
+      return alert('ya existe una tarea con ese nombre')
+    }
 
     setTareas([...tareas, tarea])
     //limpiar el formulario
