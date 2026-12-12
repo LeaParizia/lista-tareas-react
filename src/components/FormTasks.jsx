@@ -1,10 +1,16 @@
 import { useState } from "react";
 import ListaTareas from "./ListaTareas";
+import { useEffect } from "react";
 
 
 const FormTasks = () => {
   const [tarea, setTarea] = useState('')
   const [tareas, setTareas] = useState([])
+
+  useEffect (()=>{
+    console.log('holaaaa')
+
+  },[tareas])
 
   const handleSubmit = (e)=>{
     e.preventDefault()
