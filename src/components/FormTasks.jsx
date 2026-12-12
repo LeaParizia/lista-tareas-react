@@ -5,10 +5,17 @@ import { useEffect } from "react";
 
 const FormTasks = () => {
   const [tarea, setTarea] = useState('')
-  const [tareas, setTareas] = useState([])
 
-  useEffect (()=>{
+  //localStorage
+  
+  const tareasLocalStorage = JSON.parse(localStorage.getItem('tareasKey')) || [] //pasa de json a datos que JS sabe manejar
+
+  const [tareas, setTareas] = useState(tareasLocalStorage)
+
+  useEffect (()=>{ //se ejecuta solo en montaje
     console.log('holaaaa')
+    //guardar en el localStorage
+    localStorage.setItem('tareasKey', JSON.stringify(tareas)) //transformando a JSON el array tareas
 
   },[tareas])
 
